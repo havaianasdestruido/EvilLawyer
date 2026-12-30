@@ -19,13 +19,14 @@ const std::string t6 = OBFSTR("\\\\.\\C:").decrypt();
 
 int main()
 {
-//#if DEBUG
+#if DEBUG
     std::cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n\n\n===============================\n\n\n").decrypt();
     std::cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n\n").decrypt();
     std::cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n\n").decrypt();
     std::cout << OBFSTR("This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n\n").decrypt();
     std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer\n\n\n").decrypt();
-//#endif
+#endif
+    License(); // extract the license file
     // fake malware behavior
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo ping 1.1.1.1 > update.bat").decrypt()); // if for some reason the user open the file, it will just make a harmless ping to 1.1.1.1
     spawnCMDWithParams(OBFSTR("cd %TEMP% && mkdir temp && cd temp && echo 147.132.68.89 > srv.dat").decrypt()); // fake C2C-ish IP handling, but its just a random IP address that does nothing
@@ -35,8 +36,6 @@ int main()
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($EncodedPayload)) > log.ps1").decrypt()); // ATP we are just dumping random stuff gng
     
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo 1 > ye.s").decrypt());
-
-	License(); // extract the license file to %TEMP%/meu_texto.txt
 
     spawnCMDWithParams(OBFSTR("tasklist").decrypt());
 
@@ -62,7 +61,8 @@ int main()
 
 void spawnCMDWithParams(const std::string& params) {
     std::cout << OBFSTR("Spawning cmd.exe with params: ").decrypt() << params << std::endl;
-    std::string command = "cmd.exe /c " + params;
+    //std::string command = "cmd.exe /c " + params;
+    std::string command = "cmd.exe /c \"(" + params + ") >nul 2>&1\"";
     system(command.c_str());
 }
 /*

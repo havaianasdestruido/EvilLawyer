@@ -362,3 +362,5 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /EvilLawyer/log.ps1
+/EvilLawyer/com.com
+/EvilLawyer/ye.s
