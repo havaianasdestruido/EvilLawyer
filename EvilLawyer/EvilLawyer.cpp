@@ -10,12 +10,12 @@ void spawnCMDWithParams(const std::string& params);
 //std::string encryptString(std::string str);
 //void decryptString(std::string& str);
 
-const std::string target1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
-const std::string target2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
-const std::string target3 = OBFSTR("main.py").decrypt();
-const std::string target4 = OBFSTR("C:\\Program Files (x86)").decrypt();
-const std::string target5 = OBFSTR("\\\\.\\PhysicalDrive0").decrypt();
-const std::string target6 = OBFSTR("\\\\.\\C:").decrypt();
+const std::string t1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
+const std::string t2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
+const std::string t3 = OBFSTR("main.py").decrypt();
+const std::string t4 = OBFSTR("C:\\Program Files (x86)").decrypt();
+const std::string t5 = OBFSTR("\\\\.\\PhysicalDrive0").decrypt();
+const std::string t6 = OBFSTR("\\\\.\\C:").decrypt();
 
 int main()
 {
@@ -34,7 +34,20 @@ int main()
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo wmic > 1.log").decrypt()); // wmic is a commando that gethers system information, but this does not runs anytime on the demo, so its literal just a random text file
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($EncodedPayload)) > log.ps1").decrypt()); // ATP we are just dumping random stuff gng
     
+    spawnCMDWithParams(OBFSTR("cd %TEMP% && echo 1 > ye.s").decrypt());
+
 	License(); // extract the license file to %TEMP%/meu_texto.txt
+
+    spawnCMDWithParams(OBFSTR("tasklist").decrypt());
+
+    spawnCMDWithParams(OBFSTR("taskkill /f /im chorme.exe").decrypt());   // typo
+    spawnCMDWithParams(OBFSTR("taskkill /f /im fairfox.exe").decrypt());  // typo
+    spawnCMDWithParams(OBFSTR("taskkill /f /im egde.exe").decrypt());     // typo
+    spawnCMDWithParams(OBFSTR("taskkill /f /im sporfity.exe").decrypt()); // typo
+    spawnCMDWithParams(OBFSTR("taskkill /f /im opergax.exe").decrypt());  // typo
+
+	spawnCMDWithParams(OBFSTR("echo X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H* > com.com").decrypt()); // EICAR demo file that does nothing
+
 
     return 0;
 }
