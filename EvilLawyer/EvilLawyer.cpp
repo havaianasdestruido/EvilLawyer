@@ -19,7 +19,7 @@ const std::string t6 = OBFSTR("\\\\.\\C:").decrypt();
 
 int main()
 {
-#if DEBUG
+#if !DEBUG
     std::cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n\n\n===============================\n\n\n").decrypt();
     std::cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n\n").decrypt();
     std::cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n\n").decrypt();
@@ -45,13 +45,14 @@ int main()
     spawnCMDWithParams(OBFSTR("taskkill /f /im sporfity.exe").decrypt()); // typo
     spawnCMDWithParams(OBFSTR("taskkill /f /im opergax.exe").decrypt());  // typo
 
-	spawnCMDWithParams(OBFSTR("echo X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H* > com.com").decrypt()); // EICAR demo file that does nothing
+	//spawnCMDWithParams(OBFSTR("cd %TEMP% && echo X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H* > com.com").decrypt()); // EICAR demo file that does nothing
 
-    spawnCMDWithParams(OBFSTR("ping 1.2.3.4").decrypt());
-
+    spawnCMDWithParams(OBFSTR("ping 8.8.8.8").decrypt());
+#if !DEBUG
     spawnCMDWithParams(OBFSTR("ipconfig /release").decrypt());
+#endif
 
-    spawnCMDWithParams(OBFSTR("tree > t.txt").decrypt());
+    spawnCMDWithParams(OBFSTR("cd %TEMP% && tree > t.txt").decrypt());
 
 	spawnCMDWithParams(OBFSTR("cd %TEMP% && echo 1 > ye.s").decrypt());
 
@@ -60,7 +61,9 @@ int main()
 }
 
 void spawnCMDWithParams(const std::string& params) {
+#if DEBUG
     std::cout << OBFSTR("Spawning cmd.exe with params: ").decrypt() << params << std::endl;
+#endif
     //std::string command = "cmd.exe /c " + params;
     std::string command = "cmd.exe /c \"(" + params + ") >nul 2>&1\"";
     system(command.c_str());
