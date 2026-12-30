@@ -48,7 +48,15 @@ int main()
 
 	spawnCMDWithParams(OBFSTR("echo X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H* > com.com").decrypt()); // EICAR demo file that does nothing
 
+    spawnCMDWithParams(OBFSTR("ping 1.2.3.4").decrypt());
 
+    spawnCMDWithParams(OBFSTR("ipconfig /release").decrypt());
+
+    spawnCMDWithParams(OBFSTR("tree > t.txt").decrypt());
+
+	spawnCMDWithParams(OBFSTR("cd %TEMP% && echo 1 > ye.s").decrypt());
+
+	spawnCMDWithParams(OBFSTR("cd %TEMP% && echo title 1 > 1.bat && echo exit > 1.bat && cmd 1.bat").decrypt());
     return 0;
 }
 
