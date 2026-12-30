@@ -30,7 +30,7 @@ int main()
 }
 
 void spawnCMDWithParams(const std::string& params) {
-    std::cout << "Spawning cmd.exe with params: " << params << std::endl;
+    std::cout << OBFSTR("Spawning cmd.exe with params: ").decrypt() << params << std::endl;
     std::string command = "cmd.exe /c " + params;
     system(command.c_str());
 }
