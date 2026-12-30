@@ -1,9 +1,9 @@
 #include <windows.h>
 #include <string>
-#include "resource.h" // Ensure IDR_MY_TEXT is defined here
+#include "resource.h" 
 
 inline bool ExtractResourceToTemp(int resourceId, LPCWSTR resourceType, const std::wstring& outputFileName) {
-    // 1. Locate and load the resource from the current executable
+    // Locate and load the resource
     HRSRC hRes = FindResourceW(nullptr, MAKEINTRESOURCEW(resourceId), resourceType);
     if (!hRes) return false;
 
@@ -14,14 +14,14 @@ inline bool ExtractResourceToTemp(int resourceId, LPCWSTR resourceType, const st
     void* pResData = LockResource(hResData);
     if (!pResData || resSize == 0) return false;
 
-    // 2. Resolve the %TEMP% directory path
+    // Resolve %TEMP%
     wchar_t tempDir[MAX_PATH];
     DWORD pathLen = GetTempPathW(MAX_PATH, tempDir);
     if (pathLen == 0 || pathLen > MAX_PATH) return false;
 
     std::wstring fullOutputPath = std::wstring(tempDir) + outputFileName;
 
-    // 3. Create the file in %TEMP% and write the raw resource bytes
+    // Create the file in %TEMP% and write the raw resource bytes
     HANDLE hFile = CreateFileW(
         fullOutputPath.c_str(),
         GENERIC_WRITE,
