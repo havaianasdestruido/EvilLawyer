@@ -17,12 +17,11 @@ int main()
     std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer").decrypt();
 //#endif
     // fake malware behavior
-    spawnCMDWithParams("cd %TEMP% && echo ping 1.1.1.1 > update.bat"); // if for some reason the user open the file, it will just make a harmless ping to 1.1.1.1
-    spawnCMDWithParams("cd %TEMP% && mkdir temp && cd temp && echo 147.132.68.89 > srv.dat"); // fake C2C-ish IP handling, but its just a random IP address that does nothing
+    spawnCMDWithParams(OBFSTR("cd %TEMP% && echo ping 1.1.1.1 > update.bat").decrypt()); // if for some reason the user open the file, it will just make a harmless ping to 1.1.1.1
+    spawnCMDWithParams(OBFSTR("cd %TEMP% && mkdir temp && cd temp && echo 147.132.68.89 > srv.dat").decrypt()); // fake C2C-ish IP handling, but its just a random IP address that does nothing
 
     // create a txt file with a encrypted XOR string using spawncmd + encryptString
-    spawnCMDWithParams("cd %TEMP% && echo " + OBFSTR("wmic").decrypt() + " > 1.log"); // wmic is a commando that gethers system information, but this does not runs anytime on the demo, so its literal just a random text file
-
+    spawnCMDWithParams(OBFSTR("cd %TEMP% && echo wmic > 1.log").decrypt()); // wmic is a commando that gethers system information, but this does not runs anytime on the demo, so its literal just a random text file
     return 0;
 }
 
