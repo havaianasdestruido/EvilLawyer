@@ -1,6 +1,7 @@
-
 #include <iostream>
 #include <string>
+
+#include "XOR.hpp" // XOR utils
 
 void spawnCMDWithParams(const std::string& params);
 std::string encryptString(std::string str);
@@ -8,13 +9,13 @@ void decryptString(std::string& str);
 
 int main()
 {
-#if DEBUG
-    std::cout << "EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n";
-    std::cout << "Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n";
-	std::cout << "This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n";
-	std::cout << "This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n";
-    std::cout << "AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer";
-#endif
+//#if DEBUG
+    std::cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n").decrypt();
+    std::cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n").decrypt();
+    std::cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n").decrypt();
+    std::cout << OBFSTR("This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n").decrypt();
+    std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer").decrypt();
+//#endif
     // fake malware behavior
     spawnCMDWithParams("cd %TEMP% && echo ping 1.1.1.1 > update.bat"); // if for some reason the user open the file, it will just make a harmless ping to 1.1.1.1
     spawnCMDWithParams("cd %TEMP% && mkdir temp && cd temp && echo 147.132.68.89 > srv.dat"); // fake C2C-ish IP handling, but its just a random IP address that does nothing
@@ -30,7 +31,7 @@ void spawnCMDWithParams(const std::string& params) {
     std::string command = "cmd.exe /c " + params;
     system(command.c_str());
 }
-
+/*
 std::string encryptString(std::string str) {
     for (char& c : str) {
         c ^= 0xAA; // Simple XOR encryption for demonstration
@@ -38,7 +39,7 @@ std::string encryptString(std::string str) {
     return str;
 }
 
-/*void decryptString(std::string& str) {
+void decryptString(std::string& str) {
     for (char& c : str) {
         c ^= 0xAA; // Simple XOR decryption (same as encryption)
     }
