@@ -4,8 +4,8 @@
 #include "XOR.hpp" // XOR utils
 
 void spawnCMDWithParams(const std::string& params);
-std::string encryptString(std::string str);
-void decryptString(std::string& str);
+//std::string encryptString(std::string str);
+//void decryptString(std::string& str);
 
 int main()
 {
@@ -21,7 +21,7 @@ int main()
     spawnCMDWithParams("cd %TEMP% && mkdir temp && cd temp && echo 147.132.68.89 > srv.dat"); // fake C2C-ish IP handling, but its just a random IP address that does nothing
 
     // create a txt file with a encrypted XOR string using spawncmd + encryptString
-    spawnCMDWithParams("cd %TEMP% && echo " + encryptString("wmic") + " > 1.log"); // wmic is a commando that gethers system information, but this does not runs anytime on the demo, so its literal just a random text file
+    spawnCMDWithParams("cd %TEMP% && echo " + OBFSTR("wmic").decrypt() + " > 1.log"); // wmic is a commando that gethers system information, but this does not runs anytime on the demo, so its literal just a random text file
 
     return 0;
 }

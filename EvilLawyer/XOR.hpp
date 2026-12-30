@@ -1,19 +1,32 @@
-#include <array>
+#include <iostream>
 #include <cstddef>
+#include <utility>
+#include <string>
 
-#define XOR_KEY 0x5A
+constexpr char XOR_KEY = 0x5A;
 
-constexpr char xorChar(char c, int pos) {
-    return c ^ (XOR_KEY + pos);
-}
-
-// Gerador constexpr de array ofuscado
-template <size_t N, size_t... I>
-constexpr std::array<char, N> obfuscate(const char(&str)[N], std::index_sequence<I...>) {
-    return { xorChar(str[I], I)... };
+constexpr char xorChar(char c, size_t pos) {
+    return static_cast<char>(c ^ (XOR_KEY + pos));
 }
 
 template <size_t N>
-constexpr auto make_obfuscated(const char(&str)[N]) {
-    return obfuscate(str, std::make_index_sequence<N>{});
-}
+struct ObfuscatedString {
+    char data[N];
+
+    constexpr ObfuscatedString(const char(&str)[N]) : data{} {
+        for (size_t i = 0; i < N; ++i) {
+            data[i] = xorChar(str[i], i);
+        }
+    }
+
+    std::string decrypt() const {
+        std::string result;
+        result.reserve(N - 1);
+        for (size_t i = 0; i < N - 1; ++i) {
+            result += static_cast<char>(data[i] ^ (XOR_KEY + i));
+        }
+        return result;
+    }
+};
+
+#define OBFSTR(s) ObfuscatedString<sizeof(s)>(s)
