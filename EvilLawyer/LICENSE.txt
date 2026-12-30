@@ -1,0 +1,77 @@
+**END USER LICENSE AGREEMENT (EULA)**
+
+**Pato's Compiler**
+Version 2.7 · Last updated: 29/04/2012
+
+**Copyright Notice**
+
+Copyright © 2012 Pato's Compiler. All rights reserved.
+Pato's Compiler, including its source code, object code, algorithms, user interface, text, images, sounds, documentation, and all other materials (the "Software"), is protected by copyright laws, intellectual property laws, and international treaties. The Software is licensed, not sold. All rights not expressly granted in this Agreement are reserved to the copyright holder.
+
+**1. Acceptance**
+
+By installing, copying, accessing, or using the Software, you agree to these terms. If you do not agree, do not install or use the Software.
+
+**2. License Grant**
+
+Subject to your compliance with this Agreement, the copyright holder grants you a limited, personal, non-exclusive, non-transferable, revocable license to install and use one copy of the Software on your own devices, solely for lawful, non-commercial personal or internal purposes, unless otherwise agreed in writing.
+
+**3. Ownership**
+
+The Software and all copies are the exclusive property of the copyright holder. This Agreement does not transfer to you any intellectual property rights in the Software.
+
+**4. Restrictions**
+
+Without limiting any other restriction in this Agreement, you **may not**, and may not permit any third party to:
+
+a) reverse engineer, decompile, disassemble, decode, or otherwise attempt to derive the source code of the Software, except to the extent expressly permitted by applicable law;
+
+b) copy, reproduce, modify, adapt, translate, or create derivative works of the Software or any part of it;
+
+c) distribute, publish, disclose, sublicense, sell, rent, lease, lend, transfer, host, or make available the Software or copies of it to any third party, by any means or medium;
+
+d) remove, alter, or obscure any copyright notices, trademarks, identifiers, or protection mechanisms contained in the Software;
+
+e) circumvent, disable, or interfere with any access control, licensing, or security mechanism;
+
+f) use the Software to develop a competing product or service, or for any unlawful purpose;
+
+g) use bots, scripts, or automated tools to access or extract data from the Software, except where expressly permitted.
+
+**5. Third-Party Components**
+
+Third-party components that may be included in the Software may be subject to their own licenses, which will prevail over this Agreement with respect to those components.
+
+**6. Updates**
+
+The copyright holder may, at its discretion, provide updates or modifications to the Software. These are subject to this Agreement unless accompanied by separate terms.
+
+**7. Termination**
+
+This license remains in effect until terminated. It terminates automatically, without notice, if you fail to comply with any provision of this Agreement. Upon termination, you must cease all use and destroy all copies of the Software in your possession.
+
+**8. Warranty Disclaimer**
+
+The Software is provided "as is," without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement, to the maximum extent permitted by law.
+
+**9. Limitation of Liability**
+
+To the maximum extent permitted by applicable law, the copyright holder shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profits, or opportunities, arising from the use or inability to use the Software. The copyright holder's total liability, if any, shall be limited to the amount you actually paid for the Software in the preceding twelve months or [FIXED AMOUNT], whichever is greater.
+
+**10. Infringement and Remedies**
+
+Any unauthorized use of the Software constitutes copyright infringement. The copyright holder may pursue all appropriate judicial and extrajudicial remedies, including injunctive relief, damages, and seizure of infringing copies.
+
+**11. Governing Law and Jurisdiction**
+
+This Agreement is governed by the laws of the Federative Republic of Brazil. The courts of São Paulo, Brazil, have exclusive jurisdiction over any dispute arising from this Agreement.
+
+**12. General Provisions**
+
+a) If any provision of this Agreement is held invalid, the remaining provisions shall remain in effect.
+b) The copyright holder's failure to enforce any provision does not waive that provision.
+c) This Agreement constitutes the entire agreement between the parties regarding the Software.
+
+**13. Contact**
+
+Questions about this Agreement: admin@patoscompil.er.
