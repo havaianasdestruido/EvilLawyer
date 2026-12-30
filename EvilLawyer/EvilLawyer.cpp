@@ -13,11 +13,11 @@ const char target2[] = "... --- ..."; // SOS in morse code, just for fun
 int main()
 {
 //#if DEBUG
-    std::cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n").decrypt();
-    std::cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n").decrypt();
-    std::cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n").decrypt();
-    std::cout << OBFSTR("This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n").decrypt();
-    std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer").decrypt();
+    std::cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n\n\n===============================\n\n\n").decrypt();
+    std::cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n\n").decrypt();
+    std::cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n\n").decrypt();
+    std::cout << OBFSTR("This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n\n").decrypt();
+    std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer\n\n\n").decrypt();
 //#endif
     // fake malware behavior
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo ping 1.1.1.1 > update.bat").decrypt()); // if for some reason the user open the file, it will just make a harmless ping to 1.1.1.1
