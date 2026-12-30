@@ -1,10 +1,9 @@
-// simple hack to make this obfuscate strings in compile time, so i dont have to bother remebering what X string was
-#include <iostream>
+// XOR.hpp
+#pragma once
 #include <cstddef>
-#include <utility>
 #include <string>
 
-constexpr char XOR_KEY = 0x5A; /* master encrypt key :0 actually since this is XOR encryption this can be bruteforced since theres only 256 combinations*/
+constexpr char XOR_KEY = 0x5A;
 
 constexpr char xorChar(char c, size_t pos) {
     return static_cast<char>(c ^ (XOR_KEY + pos));
@@ -31,5 +30,3 @@ struct ObfuscatedString {
 };
 
 #define OBFSTR(s) ObfuscatedString<sizeof(s)>(s)
-
-// fun fact: XOR can be decrypted by reencrypting the same string with the same key

@@ -7,9 +7,8 @@ void spawnCMDWithParams(const std::string& params);
 //std::string encryptString(std::string str);
 //void decryptString(std::string& str);
 
-const char target1[] = "U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ=="; // Start-Process calc.exe
-const char target2[] = "... --- ..."; // SOS in morse code, just for fun
-
+const std::string target1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
+const std::string target2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
 int main()
 {
 //#if DEBUG
