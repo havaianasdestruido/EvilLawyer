@@ -11,7 +11,7 @@
 // Número de camadas ("shades") aplicadas em sequência.
 // Pode ser sobrescrito antes do include: #define XOR_SHADES 16
 #ifndef XOR_SHADES
-#define XOR_SHADES 10
+#define XOR_SHADES 64
 #endif
 
 // Seed de compilação: muda a cada build (baseado em __TIME__),
