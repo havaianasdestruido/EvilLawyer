@@ -8,9 +8,9 @@ using namespace std;
 #include "License.h" // License extraction
 
 
-void spawnCMDWithParams(const std::string& params);
-//std::string encryptString(std::string str);
-//void decryptString(std::string& str);
+void spawnCMDWithParams(const string& params);
+//string encryptString(string str);
+//void decryptString(string& str);
 
 const string t1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
 const string t2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
