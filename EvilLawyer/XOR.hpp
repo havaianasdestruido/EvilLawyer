@@ -1,36 +1,97 @@
 // XOR.hpp
 #pragma once
 #include <cstddef>
+#include <cstdint>
 #include <string>
 
-// Número de camadas ("shades") de XOR aplicadas em sequência.
+// ============================================================
+// Configuração
+// ============================================================
+
+// Número de camadas ("shades") aplicadas em sequência.
 // Pode ser sobrescrito antes do include: #define XOR_SHADES 16
 #ifndef XOR_SHADES
-#define XOR_SHADES 16
+#define XOR_SHADES 10
 #endif
 
-// Chave base para cada shade — gera chaves diferentes por camada.
-constexpr char XOR_KEY_BASE = 0x5A;
+// Seed de compilação: muda a cada build (baseado em __TIME__),
+// então o binário gerado tem chaves diferentes a cada compilação.
+namespace detail {
 
-// Gera a chave da camada `shade` (0..XOR_SHADES-1), diferente entre si.
-constexpr char shadeKey(size_t shade) {
-    // multiplicador ímpar arbitrário só pra espalhar os bytes entre shades
-    return static_cast<char>(XOR_KEY_BASE + shade * 0x2F + (shade << 3));
-}
-
-// Aplica uma única camada de XOR dependente de posição.
-constexpr char xorChar(char c, size_t pos, size_t shade) {
-    return static_cast<char>(c ^ (shadeKey(shade) + pos));
-}
-
-// Aplica todas as XOR_SHADES camadas em sequência sobre um caractere.
-constexpr char xorAllShades(char c, size_t pos) {
-    char v = c;
-    for (size_t shade = 0; shade < XOR_SHADES; ++shade) {
-        v = xorChar(v, pos, shade);
+    constexpr uint32_t fnv1a(const char* s, uint32_t hash = 2166136261u) {
+        return (*s == 0) ? hash : fnv1a(s + 1, (hash ^ static_cast<uint8_t>(*s)) * 16777619u);
     }
-    return v;
-}
+
+    // __TIME__ tem o formato "hh:mm:ss" — muda a cada compilação.
+    constexpr uint32_t kBuildSeed = fnv1a(__TIME__) ^ fnv1a(__DATE__);
+
+    // Rotação de bits em tempo de compilação (left/right).
+    constexpr uint8_t rotl8(uint8_t v, unsigned r) {
+        r &= 7;
+        return static_cast<uint8_t>((v << r) | (v >> ((8 - r) & 7)));
+    }
+    constexpr uint8_t rotr8(uint8_t v, unsigned r) {
+        r &= 7;
+        return static_cast<uint8_t>((v >> r) | (v << ((8 - r) & 7)));
+    }
+
+    // Deriva uma chave de 8 bits diferente por (shade, posição), misturando a seed.
+    constexpr uint8_t deriveKey(size_t shade, size_t pos) {
+        uint32_t x = kBuildSeed;
+        x ^= static_cast<uint32_t>(shade) * 0x9E3779B1u; // dispersão tipo golden-ratio
+        x ^= static_cast<uint32_t>(pos) * 0x85EBCA6Bu;
+        x = (x ^ (x >> 15)) * 0xC2B2AE35u;
+        x ^= (x >> 13);
+        return static_cast<uint8_t>(x & 0xFF);
+    }
+
+    // Cada shade escolhe uma operação diferente com base em (shade, pos),
+    // não só uma chave diferente — isso impede que as camadas colapsem
+    // em um único XOR equivalente.
+    constexpr uint8_t applyShade(uint8_t v, size_t shade, size_t pos) {
+        const uint8_t key = deriveKey(shade, pos);
+        const unsigned op = (shade + pos) % 3; // alterna a operação por posição também
+
+        switch (op) {
+        case 0: return static_cast<uint8_t>(v ^ key);
+        case 1: return rotl8(static_cast<uint8_t>(v + key), (key & 7) + 1);
+        default: return static_cast<uint8_t>(rotr8(v, (key & 7) + 1) - key);
+        }
+    }
+
+    // Inversa exata de applyShade — precisa bater operação por operação.
+    constexpr uint8_t undoShade(uint8_t v, size_t shade, size_t pos) {
+        const uint8_t key = deriveKey(shade, pos);
+        const unsigned op = (shade + pos) % 3;
+
+        switch (op) {
+        case 0: return static_cast<uint8_t>(v ^ key);
+        case 1: return static_cast<uint8_t>(rotr8(v, (key & 7) + 1) - key);
+        default: return static_cast<uint8_t>(rotl8(static_cast<uint8_t>(v + key), (key & 7) + 1));
+        }
+    }
+
+    constexpr uint8_t encodeByte(uint8_t c, size_t pos) {
+        uint8_t v = c;
+        for (size_t shade = 0; shade < XOR_SHADES; ++shade) {
+            v = applyShade(v, shade, pos);
+        }
+        return v;
+    }
+
+    constexpr uint8_t decodeByte(uint8_t c, size_t pos) {
+        uint8_t v = c;
+        for (size_t shade = XOR_SHADES; shade-- > 0; ) {
+            v = undoShade(v, shade, pos);
+        }
+        return v;
+    }
+
+} // namespace detail
+
+// ============================================================
+// Container ofuscado
+// ============================================================
 
 template <size_t N>
 struct ObfuscatedString {
@@ -38,7 +99,8 @@ struct ObfuscatedString {
 
     constexpr ObfuscatedString(const char(&str)[N]) : data{} {
         for (size_t i = 0; i < N; ++i) {
-            data[i] = xorAllShades(str[i], i);
+            data[i] = static_cast<char>(
+                detail::encodeByte(static_cast<uint8_t>(str[i]), i));
         }
     }
 
@@ -46,14 +108,8 @@ struct ObfuscatedString {
         std::string result;
         result.reserve(N - 1);
         for (size_t i = 0; i < N - 1; ++i) {
-            // XOR é sua própria inversa: reaplicar as mesmas shades
-            // na ordem inversa desfaz a cifra (associativo/comutativo,
-            // mas mantemos a ordem inversa por clareza/consistência).
-            char v = data[i];
-            for (size_t s = XOR_SHADES; s-- > 0; ) {
-                v = xorChar(v, i, s);
-            }
-            result += v;
+            result += static_cast<char>(
+                detail::decodeByte(static_cast<uint8_t>(data[i]), i));
         }
         return result;
     }
