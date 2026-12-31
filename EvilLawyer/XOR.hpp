@@ -6,7 +6,7 @@
 #include <string>
 
 #ifndef XOR_SHADES
-#define XOR_SHADES 64
+#define XOR_SHADES 256 //512 //1024 //1048576 //64 * 1024 // 64KB of shades, more than enough to make it impossible to brute-force the key
 #endif
 
 namespace detail {

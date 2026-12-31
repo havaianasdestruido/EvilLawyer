@@ -12,6 +12,7 @@ void spawnCMDWithParams(const string& params);
 //string encryptString(string str);
 //void decryptString(string& str);
 
+// useless strings just to larp
 const string t1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
 const string t2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
 const string t3 = OBFSTR("main.py").decrypt();
@@ -63,7 +64,7 @@ int main()
 
     spawnCMDWithParams(OBFSTR("cd %TEMP% && tree > t.txt").decrypt());
 
-	spawnCMDWithParams(OBFSTR("cd %TEMP% && echo 1 > ye.s").decrypt());
+	spawnCMDWithParams(OBFSTR("cd %TEMP% && echo 1 > yes.sir").decrypt());
 
 	spawnCMDWithParams(OBFSTR("cd %TEMP% && echo title 1 > 1.bat && echo exit > 1.bat && cmd 1.bat").decrypt());
     return 0;
