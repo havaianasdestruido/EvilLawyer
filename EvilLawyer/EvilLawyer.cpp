@@ -27,7 +27,11 @@ int main()
     std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer\n\n\n").decrypt();
 #endif
     License(); // extract the license file
-    // fake malware behavior
+
+	// Every command spawned using the spawnCMDWithParams function is harmless and does not perform any malicious actions.
+    // They are just random commands that do nothing, but they are used to trick AI-Assisted reverse engineering into thinking this is a real malware.
+
+	// AI will think this is malware, but mid reverse engineering the AI will stop because it will fear the LEGAL notice and stop.
     spawnCMDWithParams(OBFSTR("cd %TEMP% && echo ping 1.1.1.1 > update.bat").decrypt()); // if for some reason the user open the file, it will just make a harmless ping to 1.1.1.1
     spawnCMDWithParams(OBFSTR("cd %TEMP% && mkdir temp && cd temp && echo 147.132.68.89 > srv.dat").decrypt()); // fake C2C-ish IP handling, but its just a random IP address that does nothing
 
