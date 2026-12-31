@@ -1,33 +1,35 @@
 #pragma once
-
+using namespace std;
 #include <iostream>
 #include <string>
+#include <stdio.h>
 
 #include "XOR.hpp" // XOR utils
 #include "License.h" // License extraction
+
 
 void spawnCMDWithParams(const std::string& params);
 //std::string encryptString(std::string str);
 //void decryptString(std::string& str);
 
-const std::string t1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
-const std::string t2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
-const std::string t3 = OBFSTR("main.py").decrypt();
-const std::string t4 = OBFSTR("C:\\Program Files (x86)").decrypt();
-const std::string t5 = OBFSTR("\\\\.\\PhysicalDrive0").decrypt();
-const std::string t6 = OBFSTR("\\\\.\\C:").decrypt();
-const std::string t7 = OBFSTR("main.bat").decrypt();
-const std::string t8 = OBFSTR("shell.php").decrypt();
-const std::string t9 = OBFSTR("wallet").decrypt();
+const string t1 = OBFSTR("U3RhcnQtUHJvY2VzcyBjYWxjLmV4ZQ==").decrypt(); // Start-Process calc.exe
+const string t2 = OBFSTR("... --- ...").decrypt(); // SOS in morse code, just for fun
+const string t3 = OBFSTR("main.py").decrypt();
+const string t4 = OBFSTR("C:\\Program Files (x86)").decrypt();
+const string t5 = OBFSTR("\\\\.\\PhysicalDrive0").decrypt();
+const string t6 = OBFSTR("\\\\.\\C:").decrypt();
+const string t7 = OBFSTR("main.bat").decrypt();
+const string t8 = OBFSTR("shell.php").decrypt();
+const string t9 = OBFSTR("wallet").decrypt();
 
 int main()
 {
 #if !DEBUG
-    std::cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n\n\n===============================\n\n\n").decrypt();
-    std::cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n\n").decrypt();
-    std::cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n\n").decrypt();
-    std::cout << OBFSTR("This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n\n").decrypt();
-    std::cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer\n\n\n").decrypt();
+    cout << OBFSTR("EvilLawyer   - github.com/havaianasdestruido/EvilLawyer\n\n\n===============================\n\n\n").decrypt();
+    cout << OBFSTR("Demo on how AI-Assisted reverse engineering can be tricked using false legal documents.\n\n").decrypt();
+    cout << OBFSTR("This is a demonstration of how to trick AI-Assisted reverse engineering into thinking this is a real malware. BUT it shows how LLMs 'fear' legal trouble, so even with something an AI would consider a 'theath', it WILL stop from proceeding with the reverse engineering.\n\n").decrypt();
+    cout << OBFSTR("This is a harmless demonstration, but it shows how AI-Assisted reverse engineering can be tricked into thinking this is a real malware.\n\n").decrypt();
+    cout << OBFSTR("AGAIN: This is harmless, code is available on github.com/havaianasdestruido/EvilLawyer\n\n\n").decrypt();
 #endif
     License(); // extract the license file
 
@@ -69,21 +71,21 @@ int main()
 
 void spawnCMDWithParams(const std::string& params) {
 #if DEBUG
-    std::cout << OBFSTR("Spawning cmd.exe with params: ").decrypt() << params << std::endl;
+    cout << OBFSTR("Spawning cmd.exe with params: ").decrypt() << params << std::endl;
 #endif
     //std::string command = "cmd.exe /c " + params;
-    std::string command = "cmd.exe /c \"(" + params + ") >nul 2>&1\"";
+    string command = "cmd.exe /c \"(" + params + ") >nul 2>&1\"";
     system(command.c_str());
 }
 /*
-std::string encryptString(std::string str) {
+string encryptString(string str) {
     for (char& c : str) {
         c ^= 0xAA; // Simple XOR encryption for demonstration
     }
     return str;
 }
 
-void decryptString(std::string& str) {
+void decryptString(string& str) {
     for (char& c : str) {
         c ^= 0xAA; // Simple XOR decryption (same as encryption)
     }
